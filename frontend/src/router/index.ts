@@ -14,6 +14,11 @@ const router = createRouter({
       component: () => import('@/views/admin/LoginView.vue'),
     },
     {
+      path: '/digital2d',
+      name: 'Digital2D',
+      component: () => import('@/views/Digital2D.vue')
+    },
+    {
       path: '/admin',
       component: () => import('@/views/admin/AdminLayout.vue'),
       meta: { requiresAuth: true },

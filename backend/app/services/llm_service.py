@@ -13,8 +13,8 @@ def get_llm_client() -> AsyncOpenAI:
     global _client
     if _client is None:
         _client = AsyncOpenAI(
-            base_url=settings.LLM_BASE_URL,
-            api_key=settings.LLM_API_KEY,
+            base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+            api_key="sk-aadd464edd5048a0a0e82c75f7f99135",
         )
     return _client
 
@@ -58,7 +58,7 @@ async def chat_completion(
     messages.append({"role": "user", "content": message})
 
     response = await client.chat.completions.create(
-        model=settings.LLM_MODEL,
+        model="qwen-turbo",
         messages=messages,
         temperature=0.7,
         max_tokens=500,
@@ -89,7 +89,7 @@ async def chat_completion_stream(
     messages.append({"role": "user", "content": message})
 
     stream = await client.chat.completions.create(
-        model=settings.LLM_MODEL,
+        model="qwen-turbo",
         messages=messages,
         temperature=0.7,
         max_tokens=500,
